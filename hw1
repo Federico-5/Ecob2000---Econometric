@@ -1,0 +1,156 @@
+table(d_HHP2020_24$Gender, d_HHP2020_24$private_health_ins)
+prop.table(table(d_HHP2020_24$Gender, d_HHP2020_24$private_health_ins), 1)# Gender differences in health insurance
+aggregate(income_midpoint ~ Number_people_HH, data = d_HHP2020_24, mean) # Household size vs. income
+
+setwd("~/Desktop/Econometrics/ecob2000_lecture1")
+> load("d_HHP2020_24.RData") 
+> summary(d_HHP2020_24) 
+      Age           Gender              Education           Mar_Stat     
+ Min.   :17.00   male  :410536   lt hs       :  6787   Married  :556611  
+ 1st Qu.:39.00   female:566464   some hs     : 14934   widowed  : 54162  
+ Median :52.00   trans :  1989   high school :122541   divorced :152705  
+ Mean   :52.25   other :  5801   some college:210698   separated: 17850  
+ 3rd Qu.:65.00                   assoc deg   :103575   never    :195037  
+ Max.   :88.00                   college grad:279400   NA's     :  8425  
+                                 adv degree  :246855                     
+ income_midpoint     Race                Hispanic      Number_people_HH
+ Min.   : 12500   white:806002   not Hispanic:895979   Min.   : 1.000  
+ 1st Qu.: 40000   Black: 80846   Hispanic    : 88811   1st Qu.: 2.000  
+ Median : 82500   Asian: 48885                         Median : 2.000  
+ Mean   : 95461   other: 49057                         Mean   : 2.715  
+ 3rd Qu.:125000                                        3rd Qu.: 4.000  
+ Max.   :225000                                        Max.   :10.000  
+ NA's   :187771                                                        
+ Number_kids_HH  Number_adults_HH                    private_health_ins
+ Min.   :0.000   Min.   : 1.000   0                           : 74413  
+ 1st Qu.:0.000   1st Qu.: 2.000   has private health insurance:607599  
+ Median :0.000   Median : 2.000   no private health insurance :149384  
+ Mean   :0.623   Mean   : 2.092   NA's                        :153394  
+ 3rd Qu.:1.000   3rd Qu.: 2.000                                        
+ Max.   :5.000   Max.   :10.000                                        
+                                                                       
+                   public_health_ins                             work_kind     
+ 0                          : 74413   employed by govt                : 96450  
+ has public health insurance:302958   employed by private co          :320047  
+ no public health insurance :425600   employed by nonprofit or charity: 74364  
+ NA's                       :181819   self employed                   : 68547  
+                                      work for family business        : 11698  
+                                      NA's                            :413684  
+                                                                               
+                              workloss      income_midpoint_factor
+ yes recent household loss of work:171404   125000 :145006        
+ no                               :794667   62500  :134183        
+ NA's                             : 18719   82500  :112727        
+                                            225000 : 92900        
+                                            40000  : 85421        
+                                            (Other):226782        
+                                            NA's   :187771        
+           State              Region                 Census_division  
+ California   : 71958   South    :317309   South Atlantic    :173111  
+ Texas        : 49059   West     :310873   Pacific           :160919  
+ Washington   : 37615   Northeast:151554   Mountain          :149954  
+ Florida      : 33825   Midwest  :205054   West North Central:104736  
+ Michigan     : 26479                      East North Central:100318  
+ Massachusetts: 26236                      West South Central: 89496  
+ (Other)      :739618                      (Other)           :206256  
+      DOWN           ANXIOUS           WORRY           INTEREST     
+ Min.   :1.000    Min.   :1.000    Min.   :1.000    Min.   :1.000   
+ 1st Qu.:1.000    1st Qu.:1.000    1st Qu.:1.000    1st Qu.:1.000   
+ Median :1.000    Median :2.000    Median :1.000    Median :1.000   
+ Mean   :1.634    Mean   :1.906    Mean   :1.718    Mean   :1.649   
+ 3rd Qu.:2.000    3rd Qu.:2.000    3rd Qu.:2.000    3rd Qu.:2.000   
+ Max.   :4.000    Max.   :4.000    Max.   :4.000    Max.   :4.000   
+ NA's   :108234   NA's   :106951   NA's   :108419   NA's   :108683  
+      YEAR         Begin_Date             K4SUM       
+ Min.   :20.00   Min.   :2020-04-23   Min.   : 4.000  
+ 1st Qu.:20.00   1st Qu.:2020-12-09   1st Qu.: 4.000  
+ Median :22.00   Median :2022-04-27   Median : 6.000  
+ Mean   :21.73   Mean   :2022-05-03   Mean   : 6.908  
+ 3rd Qu.:23.00   3rd Qu.:2023-08-23   3rd Qu.: 8.000  
+ Max.   :24.00   Max.   :2024-07-23   Max.   :16.000  
+                                      NA's   :111831  
+> attach(d_HHP2020_24)
+> summary(K4SUM[private_health_ins == "has private health insurance"])
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+  4.000   4.000   6.000   6.709   8.000  16.000  157328 
+> summary(K4SUM[private_health_ins == "no private health insurance"])
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+  4.000   4.000   7.000   7.663  10.000  16.000  154372 
+> summary(K4SUM[public_health_ins == "no public health insurance"])
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+  4.000   4.000   6.000   7.041   9.000  16.000  183773 
+> summary(K4SUM[public_health_ins == "has public health insurance"])
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+   4.00    4.00    5.00    6.72    8.00   16.00  184439 
+prop.table(table(d_HHP2020_24$Gender, d_HHP2020_24$private_health_ins), 1)# Gender differences in health insurance
+        
+                  0 has private health insurance no private health insurance
+  male   0.08446439                   0.74978513                  0.16575048
+  female 0.09435012                   0.71719845                  0.18845143
+  trans  0.00000000                   0.70740306                  0.29259694
+  other  0.00000000                   0.72598930                  0.27401070
+> aggregate(income_midpoint ~ Number_people_HH, data = d_HHP2020_24, mean) # Household size vs. income
+   Number_people_HH income_midpoint
+1                 1        61673.04
+2                 2        99910.21
+3                 3       102031.09
+4                 4       116797.37
+5                 5       107121.40
+6                 6        97504.31
+7                 7        88278.34
+8                 8        81428.90
+9                 9        76818.37
+10               10        74249.47
+
+
+ library(dplyr)
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+> 
+> d_HHP2020_24 %>%
++   group_by(State) %>%
++   summarise(private_rate = mean(private_health_ins == "has private health insurance", na.rm = TRUE)) %>%
++   arrange(private_rate)
+# A tibble: 51 × 2
+   State         private_rate
+   <fct>                <dbl>
+ 1 Maine                0.664
+ 2 New Mexico           0.668
+ 3 Montana              0.670
+ 4 Louisiana            0.673
+ 5 Nevada               0.681
+ 6 Alaska               0.685
+ 7 Mississippi          0.687
+ 8 West Virginia        0.688
+ 9 Arizona              0.689
+10 Arkansas             0.696
+# ℹ 41 more rows
+# ℹ Use `print(n = ...)` to see more rows
+
+> d_HHP2020_24 %>%
++   group_by(State) %>%
++   summarise(public_rate = mean(public_health_ins == "has public health insurance", na.rm = TRUE)) %>%
++   arrange(public_rate)
+# A tibble: 51 × 2
+   State                public_rate
+   <fct>                      <dbl>
+ 1 District of Columbia       0.259
+ 2 Utah                       0.290
+ 3 Texas                      0.320
+ 4 North Dakota               0.325
+ 5 Illinois                   0.331
+ 6 New Jersey                 0.341
+ 7 Kansas                     0.345
+ 8 Georgia                    0.345
+ 9 Virginia                   0.347
+10 Massachusetts              0.348
+# ℹ 41 more rows
+# ℹ Use `print(n = ...)` to see more rows
